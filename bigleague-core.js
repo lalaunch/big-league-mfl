@@ -976,6 +976,60 @@
       close:{w:'0002',l:'0004',wp:118.4,lp:116.9,margin:1.5},blow:{w:'0003',l:'0010',wp:142.35,lp:88.05,margin:54.3},
       player:{fid:'0002',pid:'0',pts:34.6,name:'Justin Jefferson',nfl:'MIN',pos:'WR'}});
   };
+  /* ---- Playoff bracket (2026-12-19) ----
+     A card directly under the matchups: AFC #1 vs AFC #2 and NFC #1 vs NFC #2 in Week 16,
+     the winners in the Big League Championship in Week 17 (league rules). PLAYOFFS is set by
+     hand: a seat is a franchise id once clinched, or the list of teams still alive for it.
+     Records and points come from leagueStandings, so they stay current. PLAYOFFS=null takes
+     the card down. Console preview: BL_BRACKET_DEBUG() */
+  var PLAYOFFS={
+    afc:{seats:[{seed:1,fid:'0008'},{seed:2,alive:['0006','0005'],sub:'Decided in Week 15'}],
+         note:'Kansas City is in with a win or a Delafield loss. Delafield needs a win and a Kansas City loss.'},
+    nfc:{seats:[{seed:1,fid:'0007'},{seed:2,fid:'0009'}],
+         note:'Season series split 1-1: Jersey in Week 4, Brooklyn in Week 9.'}
+  };
+  function bracketSeat(s,recs){
+    var seed='<span class="blx-bk-seed">#'+s.seed+'</span>';
+    if(s.fid){
+      var r=recs[s.fid]||{};
+      return '<div class="blx-bk-team">'+seed+crestImg(s.fid,'blx-bk-crest')+
+        '<div class="blx-bk-who"><b>'+esc(teamName(s.fid))+'</b><small>'+esc([r.wl,r.pf?r.pf+' PF':''].filter(Boolean).join(' • '))+'</small></div>'+
+        '<span class="blx-bk-tag">Clinched</span></div>';
+    }
+    var alive=s.alive||[];
+    return '<div class="blx-bk-team blx-bk-open">'+seed+
+      '<span class="blx-bk-duo">'+alive.map(function(f){return crestImg(f,'blx-bk-crest');}).join('')+'</span>'+
+      '<div class="blx-bk-who"><b>'+alive.map(function(f){return esc(teamName(f));}).join(' <i>or</i> ')+'</b><small>'+esc(s.sub||'')+'</small></div>'+
+      '<span class="blx-bk-tag blx-bk-tag-open">Open</span></div>';
+  }
+  function renderBracket(standings){
+    if(!PLAYOFFS) return false;
+    var host=document.querySelector('.blsn-matchups-row'); if(!host) return false;
+    var recs={}; (standings&&standings.leagueStandings&&standings.leagueStandings.franchise||[]).forEach(function(f){
+      var pf=parseFloat(f.pf);
+      recs[f.id]={wl:String(f.h2hwlt||'').replace(/-0$/,''),pf:isNaN(pf)?'':pf.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+    });
+    function game(key,label){
+      var g=PLAYOFFS[key];
+      return '<div class="blx-bk-game blx-bk-'+key+'"><div class="blx-bk-conf"><b>'+label+'</b><small>Championship • Week 16</small></div>'+
+        bracketSeat(g.seats[0],recs)+'<div class="blx-bk-vs">vs</div>'+bracketSeat(g.seats[1],recs)+
+        (g.note?'<p class="blx-bk-note">'+esc(g.note)+'</p>':'')+'</div>';
+    }
+    var sec=document.querySelector('.blx-bracket');
+    if(!sec){sec=document.createElement('section');sec.className='blx-card blx-bracket';host.insertAdjacentElement('afterend',sec);}
+    sec.innerHTML='<div class="blx-rv-head"><span>'+YEAR+' PLAYOFF BRACKET</span><small>Top two in each division • champions meet in Week 17</small></div>'+
+      '<div class="blx-bk-grid">'+game('afc','AFC')+
+      '<div class="blx-bk-final"><img src="'+HOSTED+'assets/trophies/big-league-trophy.webp?v='+BLV+'" alt="">'+
+        '<b>Big League Championship</b><small>Week 17</small>'+
+        '<span class="blx-bk-slot">AFC Champion</span><i>vs</i><span class="blx-bk-slot">NFC Champion</span></div>'+
+      game('nfc','NFC')+'</div>';
+    return true;
+  }
+  function buildBracket(){
+    if(!PLAYOFFS) return;
+    fetch(EXPORT+'leagueStandings',{credentials:'same-origin'}).then(function(r){return r.json();}).catch(function(){return null;}).then(renderBracket);
+  }
+  window.BL_BRACKET_DEBUG=function(){return renderBracket(null);};
   /* ---- which week is the matchup table? (2026-09-16) ----
      MFL's caption reads "Week N Head-To-Head Matchups" and MFL flips it to the next week on
      its own (Wed 09/16 03:55 CT it already said Week 2 while the liveScoring export, asked
@@ -1069,6 +1123,7 @@
       startScores();
       setTimeout(buildTeamOfWeek,800); /* after v8's hero pass has built the callout */
       setTimeout(buildWeekReview,900);
+      buildBracket();
     }
 
     var standWrap=standings.closest('.mobile-wrap')||standings;

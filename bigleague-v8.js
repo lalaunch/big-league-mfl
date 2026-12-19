@@ -7,7 +7,7 @@
 (function(){
   'use strict';
 
-  var V='20261218a';
+  var V='20261219a';
   var DARTS=false; /* 2026-09-25, temporary: darts.js swaps the champion crest for the dart target. false = crest back (off 2026-09-30 for PANEL_PIC) */
   var PANEL_PIC='assets/big-league-championship-2027.webp'; /* 2026-12-18: 2027 Big League Championship confetti photo (replaced the Brewers 2026 World Series celebration photo of 2026-11-02, which replaced the watermarked logo, which replaced win-the-whole-thing.webp of 2026-09-30). Temporary: panel-pic.js fills the champion panel with this picture. '' = crest back */
   var YEAR=2026;

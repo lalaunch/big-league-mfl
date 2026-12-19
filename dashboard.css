@@ -470,6 +470,49 @@
 @media(max-width:1000px){#body_home.blsn-mode .blx-rv-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media(max-width:600px){#body_home.blsn-mode .blx-rv-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
+/* ---- Playoff bracket (2026-12-19): the card directly under the matchups ---- */
+#body_home.blsn-mode .blx-bracket{margin:10px 4px 10px;border-color:#a07a22;}
+#body_home.blsn-mode .blx-bk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.5fr) minmax(0,1fr);align-items:stretch;gap:0;padding:14px 14px 12px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(244,199,69,.10),transparent 55%),linear-gradient(180deg,#071925,#04111a);}
+#body_home.blsn-mode .blx-bk-game{min-width:0;border:1px solid #0e6794;border-radius:7px;overflow:hidden;background:linear-gradient(180deg,#082033,#04111a);box-shadow:0 5px 14px rgba(0,0,0,.35);}
+#body_home.blsn-mode .blx-bk-conf{display:flex;align-items:baseline;gap:10px;padding:7px 12px;border-bottom:1px solid #155b80;background:linear-gradient(180deg,#0a2b42,#071a27);}
+#body_home.blsn-mode .blx-bk-conf b{font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:.06em;color:#55d9ff;}
+#body_home.blsn-mode .blx-bk-nfc .blx-bk-conf b{color:#f4c745;}
+#body_home.blsn-mode .blx-bk-conf small{margin-left:auto;color:#8fd3ef;font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;}
+#body_home.blsn-mode .blx-bk-team{display:grid;grid-template-columns:34px 58px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;}
+#body_home.blsn-mode .blx-bk-seed{display:grid;place-items:center;width:34px;height:30px;border-radius:5px;border:1px solid #b78b25;background:linear-gradient(180deg,#f4c745,#b78b25);color:#041018;font-size:12px;font-weight:900;}
+#body_home.blsn-mode .blx-bk-crest{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.7));}
+#body_home.blsn-mode .blx-bk-who{min-width:0;}
+#body_home.blsn-mode .blx-bk-who b{display:block;color:#fff;font-size:17px;line-height:1.15;font-weight:900;letter-spacing:.03em;text-transform:uppercase;}
+#body_home.blsn-mode .blx-bk-who b i{font-style:normal;font-size:10px;letter-spacing:.14em;color:#f4c745;}
+#body_home.blsn-mode .blx-bk-who small{display:block;margin-top:3px;color:#cfe6f2;font-size:11px;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums;}
+#body_home.blsn-mode .blx-bk-tag{padding:3px 7px;border-radius:3px;border:1px solid #2f9e5a;background:rgba(47,158,90,.16);color:#8ef0b3;font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;}
+#body_home.blsn-mode .blx-bk-tag-open{border-color:#b78b25;background:rgba(244,199,69,.12);color:#f4c745;}
+#body_home.blsn-mode .blx-bk-vs{display:flex;align-items:center;gap:10px;padding:0 12px;color:#8fd3ef;font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;}
+#body_home.blsn-mode .blx-bk-vs::before,#body_home.blsn-mode .blx-bk-vs::after{content:"";flex:1;height:1px;background:#155b80;}
+#body_home.blsn-mode .blx-bk-open{background:repeating-linear-gradient(135deg,transparent 0 10px,rgba(244,199,69,.05) 10px 20px);}
+#body_home.blsn-mode .blx-bk-open .blx-bk-seed{background:none;color:#f4c745;}
+#body_home.blsn-mode .blx-bk-duo{position:relative;display:block;width:58px;height:58px;}
+#body_home.blsn-mode .blx-bk-duo .blx-bk-crest{position:absolute;width:42px;height:42px;}
+#body_home.blsn-mode .blx-bk-duo .blx-bk-crest:first-child{left:0;top:0;}
+#body_home.blsn-mode .blx-bk-duo .blx-bk-crest:last-child{right:0;bottom:0;}
+#body_home.blsn-mode .blx-bk-note{margin:0;padding:7px 12px 9px;border-top:1px solid #0e3f58;color:#9fc4d6;font-size:11px;line-height:1.4;}
+#body_home.blsn-mode .blx-bk-final{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4px 22px;}
+#body_home.blsn-mode .blx-bk-final::before,#body_home.blsn-mode .blx-bk-final::after{content:"";position:absolute;top:50%;width:22px;height:2px;background:#b78b25;}
+#body_home.blsn-mode .blx-bk-final::before{left:0;}
+#body_home.blsn-mode .blx-bk-final::after{right:0;}
+#body_home.blsn-mode .blx-bk-final img{height:92px;filter:drop-shadow(0 6px 14px rgba(244,199,69,.45));}
+#body_home.blsn-mode .blx-bk-final b{margin-top:6px;font-family:Impact,'Arial Black',Arial,sans-serif;font-weight:400;font-size:19px;line-height:1.05;letter-spacing:.05em;text-transform:uppercase;color:#ffe14d;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 12px rgba(255,225,77,.35);}
+#body_home.blsn-mode .blx-bk-final small{margin:3px 0 8px;color:#8fd3ef;font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;}
+#body_home.blsn-mode .blx-bk-final i{margin:4px 0;font-style:normal;color:#8fd3ef;font-size:9px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;}
+#body_home.blsn-mode .blx-bk-slot{width:100%;padding:6px 8px;border:1px dashed #b78b25;border-radius:5px;color:#cfe6f2;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;}
+@media(max-width:1000px){
+  #body_home.blsn-mode .blx-bk-grid{grid-template-columns:1fr;gap:12px;}
+  #body_home.blsn-mode .blx-bk-final{order:3;padding:6px 0;}
+  #body_home.blsn-mode .blx-bk-final::before,#body_home.blsn-mode .blx-bk-final::after{display:none;}
+  #body_home.blsn-mode .blx-bk-slot{max-width:320px;}
+}
+
 /* ---- championship banners: hanging pennants, one per title ---- */
 .blx-banner-rod{
   height:8px;
